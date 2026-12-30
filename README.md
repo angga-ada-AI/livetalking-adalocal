@@ -26,7 +26,7 @@ Dibangun di atas [LiveTalking](https://github.com/lipku/LiveTalking) (Apache-2.0
 3. Siaran: Mode Live adaGENTIC → 🖥 Mode Panggung → pilih **Host realistis (adaLOCAL)** → tangkap jendela panggung di OBS.
 
 ## Batasan yang diketahui
-- Jangan jalankan bersamaan dengan *Suara Klon Lokal* (VoxCPM2) di GPU 8 GB — terbukti live membeku (0,7 fps).
+- Jangan jalankan bersamaan dengan *VoxCPM* (VoxCPM2) di GPU 8 GB — terbukti live membeku (0,7 fps).
 - Encoder NVENC sengaja TIDAK dipakai: diuji, tersendat naik ke 21%.
 - **Lisensi bobot**: README MuseTalk menyatakan model boleh dipakai untuk apa pun termasuk komersial, tetapi FAQ-nya meminta
   konfirmasi pemakaian komersial ke pemilik dataset HDTF. Bobot pemisah wajah (BiSeNet) dilatih CelebAMask-HQ yang diklaim

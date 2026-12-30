@@ -15,7 +15,7 @@
   "perkiraan": {
     "disk_mb": 9000,
     "ram_mb": 4500,
-    "catatan": "PyTorch CUDA ±3 GB + paket ±1,5 GB + model ±3,8 GB. Butuh GPU NVIDIA ≥ 8 GB (pakai ±3,5 GB VRAM). Jangan jalankan bersamaan dgn Suara Klon Lokal di GPU 8 GB (terbukti live membeku). CPU ≥ 6 inti disarankan."
+    "catatan": "PyTorch CUDA ±3 GB + paket ±1,5 GB + model ±3,8 GB. Butuh GPU NVIDIA ≥ 8 GB (pakai ±3,5 GB VRAM). Jangan jalankan bersamaan dgn VoxCPM di GPU 8 GB (terbukti live membeku). CPU ≥ 6 inti disarankan."
   },
   "ikon": "livetalking.png",
   "versi_manifes": 1,
