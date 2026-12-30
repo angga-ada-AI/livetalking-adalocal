@@ -1,4 +1,4 @@
-# Host Live Realistis — app adaLOCAL
+# LiveTalking (host live realistis, MuseTalk 1.5) — app adaLOCAL
 
 Host live berwajah manusia yang bibirnya bergerak mengikuti suara secara real-time, berjalan di GPU komputermu.
 Dibangun di atas [LiveTalking](https://github.com/lipku/LiveTalking) (Apache-2.0) + [MuseTalk 1.5](https://github.com/TMElyralab/MuseTalk)

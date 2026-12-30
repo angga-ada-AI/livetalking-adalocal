@@ -1,6 +1,6 @@
 {
-  "id": "host-live",
-  "nama": "Host Live Realistis",
+  "id": "livetalking",
+  "nama": "LiveTalking",
   "deskripsi": "Host live berwajah manusia yang bibirnya bergerak mengikuti suara secara real-time — dijalankan di GPU komputermu (MuseTalk 1.5 + LiveTalking). Wajah dibuat dari video 10–20 detik; tampil di Mode Panggung adaGENTIC untuk OBS / TikTok Live Studio.",
   "kategori": "Video",
   "tag": "Video Related",
@@ -17,7 +17,7 @@
     "ram_mb": 4500,
     "catatan": "PyTorch CUDA ±3 GB + paket ±1,5 GB + model ±3,8 GB. Butuh GPU NVIDIA ≥ 8 GB (pakai ±3,5 GB VRAM). Jangan jalankan bersamaan dgn Suara Klon Lokal di GPU 8 GB (terbukti live membeku). CPU ≥ 6 inti disarankan."
   },
-  "ikon": "host-live.png",
+  "ikon": "livetalking.png",
   "versi_manifes": 1,
   "butuh_gpu": true,
   "bisa_pindah_vps": false,
@@ -108,7 +108,7 @@
     },
     {
       "aksi": "log",
-      "pesan": "Host Live terpasang. Tekan JALANKAN, lalu sambungkan dari Mode Panggung adaGENTIC."
+      "pesan": "LiveTalking terpasang. Tekan JALANKAN, lalu sambungkan dari Mode Panggung adaGENTIC."
     }
   ],
   "jalan": {

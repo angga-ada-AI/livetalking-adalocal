@@ -13,8 +13,8 @@ def tulis(nama):
     return {'aksi': 'tulis', 'buat': nama, 'teks': (D / nama).read_text(encoding='utf-8')}
 
 manifes = {
-    'id': 'host-live',
-    'nama': 'Host Live Realistis',
+    'id': 'livetalking',
+    'nama': 'LiveTalking',
     'deskripsi': 'Host live berwajah manusia yang bibirnya bergerak mengikuti suara secara real-time — dijalankan di GPU komputermu '
                  '(MuseTalk 1.5 + LiveTalking). Wajah dibuat dari video 10–20 detik; tampil di Mode Panggung adaGENTIC untuk OBS / TikTok Live Studio.',
     'kategori': 'Video',
@@ -33,7 +33,7 @@ manifes = {
         'catatan': 'PyTorch CUDA ±3 GB + paket ±1,5 GB + model ±3,8 GB. Butuh GPU NVIDIA ≥ 8 GB (pakai ±3,5 GB VRAM). '
                    'Jangan jalankan bersamaan dgn Suara Klon Lokal di GPU 8 GB (terbukti live membeku). CPU ≥ 6 inti disarankan.',
     },
-    'ikon': 'host-live.png',
+    'ikon': 'livetalking.png',
     'versi_manifes': 1,
     'butuh_gpu': True,
     'bisa_pindah_vps': False,
@@ -61,7 +61,7 @@ manifes = {
                                               'https://github.com/TMElyralab/MuseTalk/raw/main/data/video/yongen.mp4 && cd LiveTalking && set PYTHONPATH=. '
                                               '&& set PYTHONIOENCODING=utf-8 && ..\\env\\Scripts\\python.exe avatars\\musetalk\\genavatar.py '
                                               '--file ..\\contoh\\yongen.mp4 --avatar_id musetalk_contoh --version v15"'},
-        {'aksi': 'log', 'pesan': 'Host Live terpasang. Tekan JALANKAN, lalu sambungkan dari Mode Panggung adaGENTIC.'},
+        {'aksi': 'log', 'pesan': 'LiveTalking terpasang. Tekan JALANKAN, lalu sambungkan dari Mode Panggung adaGENTIC.'},
     ],
     'jalan': {
         'perintah_windows': 'cmd /C "cd LiveTalking && ..\\env\\Scripts\\python.exe app.py --model musetalk --avatar_id musetalk_contoh '
