@@ -1,0 +1,125 @@
+{
+  "id": "host-live",
+  "nama": "Host Live Realistis",
+  "deskripsi": "Host live berwajah manusia yang bibirnya bergerak mengikuti suara secara real-time — dijalankan di GPU komputermu (MuseTalk 1.5 + LiveTalking). Wajah dibuat dari video 10–20 detik; tampil di Mode Panggung adaGENTIC untuk OBS / TikTok Live Studio.",
+  "kategori": "Video",
+  "tag": "Video Related",
+  "sumber": "https://github.com/lipku/LiveTalking",
+  "lisensi": "Apache-2.0 (LiveTalking) · MIT (kode MuseTalk) — bobot MuseTalk: lihat catatan HDTF di README",
+  "sorot": [
+    "Real-time di RTX 2060 SUPER 8 GB: 25–31 fps saat bicara (dekoder TAESD, uji 30 Des 2026).",
+    "Wajah dibuat dari video pendek — tanpa studio, tanpa langganan wajah per menit.",
+    "Stabil 1 jam nonstop: VRAM ±3,5 GB, GPU maks 75°C.",
+    "Suara dari adaVOICE (kredit) — wajah Rp 0 karena berjalan di komputermu."
+  ],
+  "perkiraan": {
+    "disk_mb": 9000,
+    "ram_mb": 4500,
+    "catatan": "PyTorch CUDA ±3 GB + paket ±1,5 GB + model ±3,8 GB. Butuh GPU NVIDIA ≥ 8 GB (pakai ±3,5 GB VRAM). Jangan jalankan bersamaan dgn Suara Klon Lokal di GPU 8 GB (terbukti live membeku). CPU ≥ 6 inti disarankan."
+  },
+  "ikon": "host-live.png",
+  "versi_manifes": 1,
+  "butuh_gpu": true,
+  "bisa_pindah_vps": false,
+  "os_didukung": [
+    "win32"
+  ],
+  "app_minimal": "0.3.59",
+  "prasyarat": [
+    {
+      "alat": "git"
+    },
+    {
+      "alat": "uv"
+    }
+  ],
+  "pasang": [
+    {
+      "aksi": "log",
+      "pesan": "Mengunduh LiveTalking (dipatok versi teruji)…"
+    },
+    {
+      "aksi": "shell",
+      "perintah_windows": "cmd /C \"git clone https://github.com/lipku/LiveTalking LiveTalking && git -C LiveTalking checkout 6bdf4ddb889e2667508541f2515a756537fc901b\""
+    },
+    {
+      "aksi": "log",
+      "pesan": "Menyiapkan Python 3.12…"
+    },
+    {
+      "aksi": "venv",
+      "buat": "env",
+      "python": "3.12"
+    },
+    {
+      "aksi": "log",
+      "pesan": "Memasang PyTorch CUDA 12.8 (±3 GB, sekali saja)…"
+    },
+    {
+      "aksi": "shell",
+      "perintah_windows": "uv pip install --python env\\Scripts\\python.exe torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128"
+    },
+    {
+      "aksi": "log",
+      "pesan": "Memasang paket pendukung (versi terpatok)…"
+    },
+    {
+      "aksi": "tulis",
+      "buat": "kebutuhan.txt",
+      "teks": "accelerate==1.16.0\naiohappyeyeballs==2.7.1\naiohttp==3.14.5\naiohttp-cors==0.8.1\naioice==0.15.1\naiortc==1.18.0\naiosignal==1.4.0\nannotated-doc==0.0.7\nannotated-types==0.9.0\nanyio==4.17.0\nattrs==26.1.0\nav==19.1.0\nblinker==1.9.0\ncertifi==2026.11.20\ncffi==2.1.1\ncharset-normalizer==3.5.3\nclick==8.5.1\ncloudpickle==3.1.3\ncolorama==0.4.6\ncryptography==51.0.1\ndashscope==2.1.8\ndecorator==5.3.2\ndiffusers==0.44.0\ndlib-bin==20.0.1.post1\ndnspython==2.9.2\nedge-tts==7.4.3\neinops==0.8.2\nface_recognition==1.4.4\nface_recognition_models==0.3.0\nfilelock==4.6.1\nFlask==3.1.3\nfrozenlist==1.8.0\nfsspec==2026.9.0\ngoogle-crc32c==1.9.1\nh11==0.16.0\nhf-xet==1.8.2\nhttpcore==1.0.9\nhttpcore2==2.18.4\nhttpx==0.29.0\nhttpx-sse==0.4.3\nhttpx2==2.18.4\nhuggingface_hub==2.8.0\nidna==3.22\nifaddr==0.2.0\nimportlib_metadata==10.2.0\nitsdangerous==2.2.0\nJinja2==3.1.6\njiter==0.21.0\njoblib==1.6.0\nkernels==0.19.3\nlazy-importer==0.1.0\nlazy-loader==0.6\nlibrosa==1.0.1\nllvmlite==0.50.0\nmarkdown-it-py==4.4.0\nMarkupSafe==3.0.3\nmdurl==0.1.2\nmpmath==1.3.0\nmsgpack==1.2.4\nmultidict==7.3.0\nnarwhals==2.31.0\nnetworkx==3.7\nnumba==0.68.1\nnumpy==2.5.5\nopenai==3.76.1\nopencv-python-headless==5.1.0.95\npackaging==26.4\npillow==13.0.0\nplatformdirs==4.16.0\npooch==1.9.0\npropcache==0.5.4\npsutil==7.2.2\npycparser==3.12\npydantic==2.14.4\npydantic_core==2.50.5\npyee==16.1.2\nPygments==2.21.1\npylibsrtp==1.2.0\npyOpenSSL==26.5.1\npython-dotenv==1.2.5\nPyYAML==6.0.5\nregex==2026.12.32\nrequests==2.34.2\nresampy==0.4.3\nrich==15.0.0\nsafetensors==0.8.0\nscikit-learn==1.10.0\nscipy==1.18.1\nsetuptools==78.1.0\nshellingham==1.5.4\nsniffio==1.3.1\nsoundfile==0.12.1\nsoxr==1.2.0\nsympy==1.14.0\ntabulate==0.10.0\ntenacity==9.2.1\nthreadpoolctl==3.8.0\ntiktoken==0.14.0\ntokenizers==0.23.3\ntomlkit==0.15.3\ntqdm==4.70.2\ntransformers==5.27.1\ntruststore==0.10.5\ntyper==0.31.1\ntyping-inspection==0.4.5\ntyping_extensions==4.16.0\nurllib3==2.8.1\nwebsocket-client==1.9.2\nwebsockets==12.0\nWerkzeug==3.1.9\nyarl==1.25.1\nzipp==4.1.2\n"
+    },
+    {
+      "aksi": "shell",
+      "perintah_windows": "uv pip install --python env\\Scripts\\python.exe --no-deps -r kebutuhan.txt"
+    },
+    {
+      "aksi": "tulis",
+      "buat": "tambalan.py",
+      "teks": "\"\"\"Tambalan adaCODE untuk LiveTalking (dipatok commit 6bdf4ddb, 17 Des 2026) — dijalankan sekali saat pasang.\n\nSemua angka dari uji 30 Des 2026 di RTX 2060 SUPER 8 GB + Ryzen 5 2600 (docs/host-live-ai-evaluasi-pdf-stack.md):\n  1. cudnn.benchmark      : tanpa ini MuseTalk 3,9 fps; dengan ini 15,7 fps.\n  2. dekoder TAESD        : VAE asli ±22 fps = leher botol; TAESD ±220 fps → 58 fps total (live 25–31 fps). PSNR ±31 dB.\n                            Mati dgn env MUSETALK_TAESD=0.\n  3. antrean WebRTC       : polling get_nowait + sleep(0.005) (±200×/dtk per track) → tersendat 12% jendela 10 dtk;\n                            diganti penantian di executor → 2% (uji bersih).\nIdempoten: menjalankan ulang tidak menambal dua kali. Gagal keras bila jangkar upstream berubah.\n\"\"\"\nimport sys\nfrom pathlib import Path\n\nAKAR = Path(sys.argv[1] if len(sys.argv) > 1 else 'LiveTalking')\nPENANDA = '# [adaCODE]'\n\nTAMBALAN = [\n    ('avatars/musetalk_avatar.py',\n     '    vae, unet, pe = load_all_model()\\n',\n     '    vae, unet, pe = load_all_model()\\n'\n     '    torch.backends.cudnn.benchmark = True  # [adaCODE] 3,9 -> 15,7 fps di RTX 2060S\\n'),\n    ('avatars/musetalk_avatar.py',\n     '    unet.model = unet.model.half().to(device)\\n',\n     '    unet.model = unet.model.half().to(device)\\n'\n     '    if os.environ.get(\\'MUSETALK_TAESD\\', \\'1\\') == \\'1\\':  # [adaCODE] dekoder mini TAESD (VAE asli = leher botol)\\n'\n     '        from diffusers import AutoencoderTiny\\n'\n     '        tae = AutoencoderTiny.from_pretrained(\\'./models/taesd\\', torch_dtype=torch.half).to(device).eval()\\n'\n     '        def decode_tae(latents):\\n'\n     '            img = tae.decode(latents.to(torch.half)).sample\\n'\n     '            img = (img / 2 + 0.5).clamp(0, 1).detach().cpu().permute(0, 2, 3, 1).float().numpy()\\n'\n     '            return (img * 255).round().astype(\\'uint8\\')[..., ::-1]\\n'\n     '        vae.decode_latents = decode_tae\\n'\n     '        logger.info(\\'MuseTalk memakai dekoder TAESD\\')\\n'),\n    ('server/webrtc.py',\n     '        while True:\\n'\n     '            try:\\n'\n     '                frame, eventpoint = self._queue.get_nowait()\\n'\n     '                break\\n'\n     '            except queue.Empty:\\n'\n     '                await asyncio.sleep(0.005)\\n',\n     '        # [adaCODE] tunggu di executor, bukan polling 5 ms (tersendat 12% -> 2%)\\n'\n     '        try:\\n'\n     '            frame, eventpoint = self._queue.get_nowait()\\n'\n     '        except queue.Empty:\\n'\n     '            loop = asyncio.get_running_loop()\\n'\n     '            while True:\\n'\n     '                try:\\n'\n     '                    frame, eventpoint = await loop.run_in_executor(None, self._queue.get, True, 0.2)\\n'\n     '                    break\\n'\n     '                except queue.Empty:\\n'\n     '                    if self.readyState != \"live\":\\n'\n     '                        raise Exception(\"track stopped\")\\n'),\n]\n\n\ndef main():\n    for rel, lama, baru in TAMBALAN:\n        f = AKAR / rel\n        s = f.read_text(encoding='utf-8')\n        kunci = baru.split('[adaCODE]')[1].splitlines()[0]\n        if kunci in s:\n            print(f'sudah ditambal: {rel}')\n            continue\n        if s.count(lama) != 1:\n            sys.exit(f'GAGAL: jangkar tidak ditemukan tepat sekali di {rel} — LiveTalking upstream berubah?')\n        f.write_text(s.replace(lama, baru), encoding='utf-8')\n        print(f'ditambal: {rel}')\n    print('tambalan adaCODE selesai')\n\n\nif __name__ == '__main__':\n    main()\n"
+    },
+    {
+      "aksi": "tulis",
+      "buat": "unduh_model.py",
+      "teks": "\"\"\"Unduh model Host Live (sekali saat pasang) ke LiveTalking/models — ±3,8 GB. Dilewati bila berkas sudah utuh.\n\nSumber resmi (pengguna mengunduh langsung dari pemiliknya; adaCODE tidak menyebarkan ulang bobot):\n  MuseTalk 1.5 (TMElyralab), sd-vae-ft-mse (Stability AI, MIT), whisper-tiny (OpenAI, Apache-2.0),\n  TAESD (madebyollin, MIT), BiSeNet face-parsing (zllrunning) + resnet18 (torchvision).\n\"\"\"\nimport sys\nimport time\nimport urllib.request\nfrom pathlib import Path\n\nHF = 'https://huggingface.co'\nAKAR = Path(sys.argv[1] if len(sys.argv) > 1 else 'LiveTalking') / 'models'\n# (url relatif HF, tujuan relatif models/, ukuran minimal byte)\nDAFTAR = [\n    ('TMElyralab/MuseTalk/resolve/main/musetalkV15/unet.pth', 'musetalkV15/unet.pth', 3_000_000_000),\n    ('TMElyralab/MuseTalk/resolve/main/musetalkV15/musetalk.json', 'musetalkV15/musetalk.json', 500),\n    ('stabilityai/sd-vae-ft-mse/resolve/main/config.json', 'sd-vae/config.json', 300),\n    ('stabilityai/sd-vae-ft-mse/resolve/main/diffusion_pytorch_model.safetensors', 'sd-vae/diffusion_pytorch_model.safetensors', 300_000_000),\n    ('openai/whisper-tiny/resolve/main/config.json', 'whisper/config.json', 500),\n    ('openai/whisper-tiny/resolve/main/pytorch_model.bin', 'whisper/pytorch_model.bin', 140_000_000),\n    ('openai/whisper-tiny/resolve/main/preprocessor_config.json', 'whisper/preprocessor_config.json', 1000),\n    ('madebyollin/taesd/resolve/main/config.json', 'taesd/config.json', 300),\n    ('madebyollin/taesd/resolve/main/diffusion_pytorch_model.safetensors', 'taesd/diffusion_pytorch_model.safetensors', 9_000_000),\n    ('ManyOtherFunctions/face-parse-bisent/resolve/main/79999_iter.pth', 'face-parse-bisent/79999_iter.pth', 50_000_000),\n    ('ManyOtherFunctions/face-parse-bisent/resolve/main/resnet18-5c106cde.pth', 'face-parse-bisent/resnet18-5c106cde.pth', 40_000_000),\n]\n\n\ndef unduh(url, tujuan, minimal):\n    if tujuan.exists() and tujuan.stat().st_size >= minimal:\n        print(f'sudah ada: {tujuan.relative_to(AKAR)}')\n        return\n    tujuan.parent.mkdir(parents=True, exist_ok=True)\n    sementara = tujuan.with_suffix(tujuan.suffix + '.sebagian')\n    for coba in range(1, 6):\n        try:\n            awal = sementara.stat().st_size if sementara.exists() else 0\n            req = urllib.request.Request(url, headers={'User-Agent': 'adaLOCAL-hostlive', **({'Range': f'bytes={awal}-'} if awal else {})})\n            with urllib.request.urlopen(req, timeout=60) as r, open(sementara, 'ab' if awal and r.status == 206 else 'wb') as f:\n                total = int(r.headers.get('Content-Length') or 0) + (awal if r.status == 206 else 0)\n                n, cetak = (awal if r.status == 206 else 0), time.time()\n                while blok := r.read(1 << 20):\n                    f.write(blok); n += len(blok)\n                    if time.time() - cetak > 5:\n                        print(f'  {tujuan.name}: {n / 1e6:.0f}/{total / 1e6:.0f} MB', flush=True); cetak = time.time()\n            if sementara.stat().st_size < minimal:\n                raise IOError(f'ukuran {sementara.stat().st_size} < {minimal}')\n            sementara.replace(tujuan)\n            print(f'ok: {tujuan.relative_to(AKAR)} ({tujuan.stat().st_size / 1e6:.0f} MB)')\n            return\n        except Exception as e:\n            print(f'  coba {coba}/5 gagal ({e}); ulang…', flush=True)\n            time.sleep(3 * coba)\n    sys.exit(f'GAGAL mengunduh {url}')\n\n\ndef main():\n    for rel, tujuan, minimal in DAFTAR:\n        unduh(f'{HF}/{rel}', AKAR / tujuan, minimal)\n    print('semua model siap')\n\n\nif __name__ == '__main__':\n    main()\n"
+    },
+    {
+      "aksi": "log",
+      "pesan": "Menerapkan tambalan adaCODE (TAESD, cudnn, antrean WebRTC)…"
+    },
+    {
+      "aksi": "shell",
+      "perintah_windows": "env\\Scripts\\python.exe tambalan.py LiveTalking"
+    },
+    {
+      "aksi": "log",
+      "pesan": "Mengunduh model dari sumber resmi (±3,8 GB)…"
+    },
+    {
+      "aksi": "shell",
+      "perintah_windows": "env\\Scripts\\python.exe unduh_model.py LiveTalking"
+    },
+    {
+      "aksi": "log",
+      "pesan": "Membuat wajah contoh (±2 menit)…"
+    },
+    {
+      "aksi": "shell",
+      "perintah_windows": "cmd /C \"if not exist contoh mkdir contoh && curl.exe -sL --retry 3 -o contoh\\yongen.mp4 https://github.com/TMElyralab/MuseTalk/raw/main/data/video/yongen.mp4 && cd LiveTalking && set PYTHONPATH=. && set PYTHONIOENCODING=utf-8 && ..\\env\\Scripts\\python.exe avatars\\musetalk\\genavatar.py --file ..\\contoh\\yongen.mp4 --avatar_id musetalk_contoh --version v15\""
+    },
+    {
+      "aksi": "log",
+      "pesan": "Host Live terpasang. Tekan JALANKAN, lalu sambungkan dari Mode Panggung adaGENTIC."
+    }
+  ],
+  "jalan": {
+    "perintah_windows": "cmd /C \"cd LiveTalking && ..\\env\\Scripts\\python.exe app.py --model musetalk --avatar_id musetalk_contoh --batch_size 8 --tts edgetts --REF_FILE id-ID-ArdiNeural --transport webrtc --listenport 8010\"",
+    "env": {
+      "PYTHONPATH": ".",
+      "MUSETALK_TAESD": "1",
+      "PYTHONIOENCODING": "utf-8"
+    },
+    "tanda_siap": "start http server",
+    "url_cadangan": "http://127.0.0.1:8010/webrtcapi.html",
+    "batas_tunggu_detik": 300
+  }
+}
